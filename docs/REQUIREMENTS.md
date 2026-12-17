@@ -9,9 +9,14 @@
 - RNF02: renderizar dados externos como texto; limitar tamanho das entradas.
 - RNF03: testes unitários para URL e menções; teste manual de instalação.
 
+## MVP 2
+- RF05: obter chat público ativo e acompanhar mensagens oficiais com chave própria; sem acesso restrito.
+- RF06: destacar menções e possíveis perguntas, com filtro local.
+- RNF04: respeitar token de paginação e intervalo da API, mínimo 15 s, máximo 120 consultas por sessão, sem retentativa automática.
+- RNF05: cancelar consultas e espera, manter janela de 200 mensagens em memória, não persistir chave ou chat.
+
 ## Fases posteriores
-- RF05: obter chat ativo e acompanhar mensagens oficiais.
-- RF06: destacar menções novas e preparar resposta contextualizada.
+- OAuth somente leitura para chats autorizados; preparar resposta contextualizada.
 - RF07: transcrever fonte autorizada com controle de início e fim.
 - RF08: sugerir perguntas e observações; permitir edição e descarte.
 - RF09: publicar mensagens aprovadas pelo usuário com OAuth e controles contra spam.

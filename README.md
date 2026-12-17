@@ -2,7 +2,7 @@
 
 Extensão open source para acompanhar lives do YouTube, compreender seu contexto e apoiar a participação no chat com IA.
 
-**Estado: MVP 1 — 0.1.0 (experimental).** A extensão identifica URLs de vídeos do YouTube e permite simular mensagens para testar a detecção de menções. Ainda não consulta chats reais, captura áudio, usa IA ou publica mensagens.
+**Estado: MVP 2 — 0.2.0 (experimental).** Implementa leitura de chats públicos pela API oficial com chave própria, detecção de menções e simulação local. Validação com live real e Chrome ainda pendente. OAuth, transcrição, IA e publicação não estão implementados.
 
 ## Instalação local (Chrome)
 
@@ -12,7 +12,13 @@ Extensão open source para acompanhar lives do YouTube, compreender seu contexto
 4. Abra uma live no YouTube e clique no ícone LivePilot AI.
 5. No painel lateral, clique em **Identificar vídeo**. Configure seu @usuário ou nome e teste uma mensagem manualmente.
 
-Chrome 116+ é o alvo inicial. Edge será validado separadamente.
+Chrome 116+ é o alvo inicial (Chrome 116 para MVP 1; MVP 2 requer Chrome 116+ com AbortSignal.any e timeout; use versão atualizada). Edge será validado separadamente.
+
+## Monitorar chat público (MVP 2)
+
+Consulte [configuração da API e teste manual](docs/YOUTUBE-SETUP.md). Informe a URL, seu @usuário e a chave da YouTube Data API v3 no painel. A chave fica apenas em memória durante a sessão e não é salva. Inicie e mantenha o painel aberto; parar cancela consultas. O filtro "Apenas menções" destaca mensagens dirigidas a você. Perguntas são sinalizadas por uma heurística simples de ponto de interrogação.
+
+O histórico inicial recente também é exibido. O painel conserva até 200 mensagens na memória e encerra após 120 consultas por sessão, no fechamento ou ao detectar falhas/fim da live. Chats restritos não são suportados.
 
 ## Visão do produto
 
