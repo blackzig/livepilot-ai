@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LivePilot AI</title><link rel="stylesheet" href="style.css"></head>
-<body><header><h1>LivePilot AI</h1><p>MVP 4 · v0.4.3</p></header>
+<body><header><h1>LivePilot AI</h1><p>MVP 4 · v0.5.0</p></header>
 <main>
 <section><h2>Vídeo</h2><button id="identify">Identificar vídeo</button><p id="video" role="status">Inicializando painel...</p><label for="liveUrl">URL do vídeo ou live</label><input id="liveUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." maxlength="2048"><button id="validateUrl" class="secondary">Validar URL colada</button><p class="note">Se a identificação automática falhar, copie o endereço da barra do YouTube, cole aqui e valide. A URL não confirma se o vídeo está ao vivo.</p></section>
 <section><h2>Seu nome ou @usuário</h2><label for="alias">Identificador de menções</label><input id="alias" maxlength="80" placeholder="@seuusuario"><div class="actions"><button id="save">Salvar</button><button id="clear" class="secondary">Apagar</button></div><p id="saved" role="status"></p></section>
@@ -40,6 +40,6 @@
 <label><input type="checkbox" id="aiConsent"> Autorizo o envio deste texto à OpenAI e confirmo que seu uso é permitido.</label>
 <button id="aiAnalyze" disabled>Analisar com ChatGPT</button>
 <p class="note">Envio manual, somente texto. Usará o plano elegível da conta selecionada. Não publica no YouTube.</p>
-<div id="aiOutput" aria-live="polite"></div><h3>Sugestões desta sessão</h3><button id="aiClearHistory" class="secondary">Limpar sugestões</button><div id="aiHistory"></div>
-</section><section><h2>Próximos recursos</h2><p class="note">OAuth do YouTube e publicação: ainda não disponíveis.</p></section>
+<div id="aiOutput" aria-live="polite"></div><section><h3>Publicação no YouTube</h3><p class="note">Conecte o canal que deseja usar. Cada envio exige confirmação individual do texto e da live. A geração de sugestões não publica nada.</p><div class="actions"><button id="ytConnect">Conectar YouTube</button><button id="ytDisconnect" class="secondary" disabled>Desconectar YouTube</button></div><p id="ytPublishStatus" role="status">Não conectado.</p><a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">Gerenciar acesso Google</a></section><h3>Sugestões desta sessão</h3><button id="aiClearHistory" class="secondary">Limpar sugestões</button><div id="aiHistory"></div>
+</section><section><h2>Próximos recursos</h2><p class="note">Verificação de fatos e melhorias de sessões prolongadas: planejadas.</p></section>
 </main><script type="module" src="panel.mjs"></script><script type="module" src="speech.mjs"></script><script type="module" src="ai.mjs"></script></body></html>

@@ -1,3 +1,4 @@
+import {publishSuggestion,refreshPublishControls} from './publish.mjs';
 import {chatSnapshot} from './panel.mjs';
 import {transcriptSnapshot} from './speech.mjs';
 import {contextForVideo} from '../ai-context.mjs';
@@ -91,8 +92,11 @@ function renderHistory(){
   const input=document.createElement('textarea');input.value=item.text;input.maxLength=200;input.rows=3;input.setAttribute('aria-label','Editar '+heading.textContent.toLowerCase());
   const copy=document.createElement('button');copy.textContent='Copiar sugestão';copy.className='secondary';
   copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(input.value);copy.textContent='Copiado!';}catch{copy.textContent='Selecione e copie o texto.';}});
-  article.append(heading,time,input,copy);root.append(article);
+  const publish=document.createElement('button');publish.textContent='Publicar no chat';publish.dataset.publish='yes';publish.disabled=true;
+  publish.addEventListener('click',()=>void publishSuggestion(item,input.value,publish));
+  article.append(heading,time,input,copy,publish);root.append(article);
  }
+ refreshPublishControls();
 }
 function showResult(raw,s,id){
  const parsed=parseSuggestions(raw,s),root=$('aiOutput');root.replaceChildren();

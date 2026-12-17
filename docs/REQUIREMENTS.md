@@ -36,3 +36,7 @@
 - RNF08: 12 consultas ou 1 hora, mínimo 30 s, sem sobreposição/retry após erro, consentimento não persistente, parada, sem publicação.
 
 0.4.3: sugestões espontâneas após intervalo (padrão 30 min), sorteio de uma categoria habilitada, no máximo um texto baseado na transcrição ativa; menções novas separadas, verificação local de 5 s, sem repetir histórico inicial, mínimo 30 s entre chamadas e limite 12/1 h. Sem publicação automática. Validação real pendente.
+
+## MVP 5
+- RF15: conectar canal YouTube via OAuth, exibir identidade, confirmar texto/destino e publicar uma mensagem por ação explícita.
+- RNF09: validar destino ativo, impedir repetição e concorrência, sem retry, sem publicação automática, tratamento de resultado incerto.

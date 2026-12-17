@@ -2,7 +2,7 @@
 
 Extensão open source para acompanhar lives do YouTube, compreender seu contexto e apoiar a participação no chat com IA.
 
-**Estado: MVP 4 — 0.4.3 (experimental).** Chat público e transcrição de aba validados inicialmente pelo usuário; integração oficial Sign in with ChatGPT implementada, login, catálogo e primeira resposta validados pelo usuário. Análise contínua implementada, teste real pendente. Publicação não implementada.
+**Estado: MVP 4 — 0.5.0 (experimental).** Chat público e transcrição de aba validados inicialmente pelo usuário; integração oficial Sign in with ChatGPT implementada, login, catálogo e primeira resposta validados pelo usuário. Análise contínua implementada, teste real pendente. Publicação individual via OAuth implementada; teste real pendente.
 
 ## Instalação local (Chrome)
 
@@ -27,6 +27,10 @@ Consulte [configuração e teste de transcrição](docs/TRANSCRIPTION-SETUP.md).
 ## ChatGPT (MVP 4)
 
 Instale Node.js 22+. No Windows, execute uma vez `.\connector\install-native.ps1` na raiz, informe o ID da extensão e recarregue o Chrome. Ao abrir o painel, o Native Messaging inicia o conector e preenche o pareamento automaticamente. Alternativa manual: `node connector/server.mjs` e código do terminal. Clique Continue with ChatGPT, autorize no site oficial e Atualizar conexão. Selecione modelo disponível, prepare e revise o contexto e autorize cada análise. Veja [configuração](docs/CHATGPT-SETUP.md). Nenhuma chave da OpenAI é necessária no fluxo elegível; uso sujeito a limites do plano. Não usa cookies do ChatGPT. Login, catálogo e primeira resposta real validados. A análise contínua é opcional, exige autorização por live e usa apenas fontes ativas do mesmo vídeo. Padrão de 30 minutos e perfil acadêmico, uma sugestão espontânea sorteada por intervalo, menções separadas, até 12 consultas/1 hora, sem publicação. Preferências salvas; sugestões permanecem em memória.
+
+## Publicação no YouTube (MVP 5)
+
+Configure um Client ID OAuth do tipo Chrome Extension no Google Cloud e execute o script local conforme [o guia de publicação](docs/YOUTUBE-PUBLISH-SETUP.md). Conecte o canal e confirme individualmente cada sugestão. Nenhum envio automático. O manifesto local precisa ser restaurado antes de atualizar (veja guia).
 
 ## Visão do produto
 
