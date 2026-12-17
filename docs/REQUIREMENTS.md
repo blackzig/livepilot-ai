@@ -15,9 +15,13 @@
 - RNF04: respeitar token de paginação e intervalo da API, mínimo 15 s, máximo 120 consultas por sessão, sem retentativa automática.
 - RNF05: cancelar consultas e espera, manter janela de 200 mensagens em memória, não persistir chave ou chat.
 
+## MVP 3
+- RF07: reconhecer fala da entrada autorizada do navegador, idioma selecionado, iniciar, pausar, retomar, parar e limpar; alternativa de texto manual.
+- RF11: exibir trechos finais e provisórios, exportar TXT/SRT com horários aproximados de sessão.
+- RNF06: consentimento explícito, sem captura de áudio YouTube, sem gravação persistente, até 500 trechos, limite de uma hora para reconhecimento.
+
 ## Fases posteriores
 - OAuth somente leitura para chats autorizados; preparar resposta contextualizada.
-- RF07: transcrever fonte autorizada com controle de início e fim.
 - RF08: sugerir perguntas e observações; permitir edição e descarte.
 - RF09: publicar mensagens aprovadas pelo usuário com OAuth e controles contra spam.
 - RF10: gerar resumo e verificar fatos sem inventar fontes.

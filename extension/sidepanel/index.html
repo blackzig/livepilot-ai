@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LivePilot AI</title><link rel="stylesheet" href="style.css"></head>
-<body><header><h1>LivePilot AI</h1><p>MVP 2 · v0.2.1</p></header>
+<body><header><h1>LivePilot AI</h1><p>MVP 3 · v0.3.0</p></header>
 <main>
 <section><h2>Vídeo</h2><button id="identify">Identificar vídeo</button><p id="video" role="status">Inicializando painel...</p><label for="liveUrl">URL do vídeo ou live</label><input id="liveUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." maxlength="2048"><button id="validateUrl" class="secondary">Validar URL colada</button><p class="note">Se a identificação automática falhar, copie o endereço da barra do YouTube, cole aqui e valide. A URL não confirma se o vídeo está ao vivo.</p></section>
 <section><h2>Seu nome ou @usuário</h2><label for="alias">Identificador de menções</label><input id="alias" maxlength="80" placeholder="@seuusuario"><div class="actions"><button id="save">Salvar</button><button id="clear" class="secondary">Apagar</button></div><p id="saved" role="status"></p></section>
@@ -13,5 +13,14 @@
 <p id="chatStatus" role="status">Monitoramento desligado.</p><p id="chatTitle"></p>
 <div class="actions"><label><input id="mentionsOnly" type="checkbox"> Apenas menções</label><button id="clearChat" class="secondary">Limpar e parar</button></div>
 <p id="counts" aria-live="polite">0 mensagens</p><div id="chatRows" aria-label="Mensagens recentes"></div>
-</section><section><h2>Próximos recursos</h2><p class="note">OAuth, transcrição, IA e publicação: ainda não disponíveis.</p></section>
-</main><script type="module" src="panel.mjs"></script></body></html>
+</section><section><h2>Transcrição autorizada</h2>
+<p class="note">Reconhecimento de fala da entrada de áudio padrão do Chrome, não da aba do YouTube. Use apenas fala própria ou fonte original autorizada. O navegador pode transmitir áudio ao seu serviço de reconhecimento. Não use para extrair áudio do YouTube.</p>
+<label for="speechLang">Idioma da fala</label><select id="speechLang"><option value="pt-BR">Português (Brasil)</option><option value="en-US">Inglês</option><option value="es-ES">Espanhol</option><option value="it-IT">Italiano</option><option value="fr-FR">Francês</option><option value="de-DE">Alemão</option><option value="ja-JP">Japonês</option><option value="ko-KR">Coreano</option><option value="zh-CN">Mandarim</option></select>
+<label><input type="checkbox" id="speechConsent"> Confirmo que a fonte é autorizada e aceito o processamento de áudio pelo serviço de reconhecimento do navegador.</label>
+<div class="actions"><button id="speechStart">Iniciar transcrição</button><button id="speechPause" class="secondary" disabled>Pausar</button><button id="speechStop" class="secondary" disabled>Parar</button></div>
+<p id="speechStatus" role="status">Transcrição desligada.</p><p id="speechInterim" class="note" aria-label="Trecho provisório"></p>
+<label for="manualTranscript">Inserir trecho autorizado manualmente</label><textarea id="manualTranscript" maxlength="4000" rows="3"></textarea><button id="addTranscript">Adicionar trecho</button>
+<p id="transcriptCount">0 trechos</p><div id="transcriptRows" aria-label="Transcrição"></div>
+<div class="actions"><button id="exportTxt" class="secondary" disabled>Exportar TXT</button><button id="exportSrt" class="secondary" disabled>Exportar SRT</button><button id="clearTranscript" class="secondary">Limpar</button></div>
+<p class="note">Horários aproximados desde o início da sessão, não sincronizados ao vídeo. Até 500 trechos em memória; exportação voluntária. Sem armazenamento de áudio.</p></section><section><h2>Próximos recursos</h2><p class="note">OAuth, IA e publicação: ainda não disponíveis.</p></section>
+</main><script type="module" src="panel.mjs"></script><script type="module" src="speech.mjs"></script></body></html>

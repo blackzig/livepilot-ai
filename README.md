@@ -2,7 +2,7 @@
 
 Extensão open source para acompanhar lives do YouTube, compreender seu contexto e apoiar a participação no chat com IA.
 
-**Estado: MVP 2 — 0.2.1 (experimental).** Implementa leitura de chats públicos pela API oficial com chave própria, detecção de menções e simulação local. Validação com live real e Chrome ainda pendente. OAuth, transcrição, IA e publicação não estão implementados.
+**Estado: MVP 3 — 0.3.0 (experimental).** Chat público validado na primeira consulta real em Chrome (0.2.1). Transcrição de entrada autorizada e inserção manual implementadas; validação de áudio real pendente. OAuth, IA e publicação ainda não implementados.
 
 ## Instalação local (Chrome)
 
@@ -19,6 +19,10 @@ Chrome 116+ é o alvo inicial (Chrome 116 para MVP 1; MVP 2 requer Chrome 116+ c
 Consulte [configuração da API e teste manual](docs/YOUTUBE-SETUP.md). Informe a URL, seu @usuário e a chave da YouTube Data API v3 no painel. A chave fica apenas em memória durante a sessão e não é salva. Inicie e mantenha o painel aberto; parar cancela consultas. O filtro "Apenas menções" destaca mensagens dirigidas a você. Perguntas são sinalizadas por uma heurística simples de ponto de interrogação.
 
 O histórico inicial recente também é exibido. O painel conserva até 200 mensagens na memória e encerra após 120 consultas por sessão, no fechamento ou ao detectar falhas/fim da live. Chats restritos não são suportados.
+
+## Transcrição (MVP 3)
+
+Consulte [configuração e teste de transcrição](docs/TRANSCRIPTION-SETUP.md). Use entrada de áudio padrão do Chrome (microfone ou fonte original autorizada), selecione idioma, confirme autorização e inicie. O reconhecimento de voz depende do navegador e pode processar áudio remotamente; não requer chave adicional. Não captura áudio de abas do YouTube. Entrada manual alternativa, trechos finais e provisórios, pausa, parada, exportação TXT/SRT e limpeza. Horários aproximados relativos à sessão. Janela de 500 trechos; não há armazenamento de áudio nem de transcrição em disco salvo exportação voluntária.
 
 ## Visão do produto
 

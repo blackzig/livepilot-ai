@@ -28,3 +28,7 @@ Referências oficiais:
 ## Correção 0.2.1
 
 A identificação usa tabs.query({active:true,lastFocusedWindow:true}) e permissões de host limitadas a endereços do YouTube, em vez de activeTab. Alternativa manual valida e normaliza a URL sem rede. Não solicita tabs global, não injeta scripts nem lê conteúdo da página.
+
+## MVP 3
+
+transcript.mjs contém estado limitado, formatação TXT/SRT e normalização de resultados. speech.mjs usa SpeechRecognition/webkitSpeechRecognition no painel, idioma escolhido explicitamente e entrada de áudio padrão autorizada. Reconhecimento pode ser remoto; sem chave extra. Pausa/parada abortam e descartam resultado provisório; reconexão limitada após término normal com fala. Horários aproximados de sessão, não timestamps do vídeo. Inserção manual é alternativa. Nenhuma captura direta de conteúdo audiovisual YouTube. Chat e transcrição permanecem em seções independentes; integração contextual fica para MVP 4.

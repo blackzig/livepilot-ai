@@ -13,4 +13,4 @@
 | MVP 9 | Idiomas e compatibilidade | Tradução, Chrome e Edge testados |
 | MVP 10 | Distribuição | Revisão de segurança, privacidade e políticas das lojas |
 
-MVP 1 e MVP 2: código inicial disponível; validação manual em navegador e live real pendente. OAuth somente leitura ainda pendente. Demais fases: planejadas. Qualquer automação de publicação futura depende de revisão específica das políticas e autorização; não faz parte da implementação atual.
+MVP 1 e primeira leitura real do chat (MVP 2) validados pelo usuário em Chrome 0.2.1; consultas seguintes, parada, menções reais e OAuth pendentes. MVP 3: código de reconhecimento de entrada autorizada e transcrição manual publicado; teste real pendente. Demais fases: planejadas. Qualquer automação de publicação futura depende de revisão específica das políticas e autorização; não faz parte da implementação atual.
