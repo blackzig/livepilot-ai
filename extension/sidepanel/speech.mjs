@@ -1,8 +1,9 @@
 import {createTranscript,appendSegment,timecode,toSrt,toTxt,readRecognition,speechError,MAX_SESSION_MS,LANGUAGES} from '../transcript.mjs';
-import {validateCaptureTab,tabAudioConstraints,liveAudioTrack,startTrackRecognition,releaseAudio} from '../tab-audio.mjs';
+import {validateCaptureTab,tabAudioConstraints,liveAudioTrack,startTrackRecognition,releaseAudio,captureDiagnostic,acquireWithTimeout} from '../tab-audio.mjs';
 import {extractVideoId} from '../core.mjs';
 const $=id=>document.getElementById(id);
 const status=text=>{$('speechStatus').textContent=text;};
+const diagnostic=text=>{$('speechDiagnostic').textContent=text;};
 const Recognition=globalThis.SpeechRecognition || globalThis.webkitSpeechRecognition;
 const supported=!!Recognition && !!chrome.tabCapture?.getMediaStreamId && !!navigator.mediaDevices?.getUserMedia;
 let state=createTranscript(),session=null,mode='idle',timer=null,restartTimer=null;
@@ -54,7 +55,7 @@ function launch(s){
   }
   $('speechInterim').textContent=interim;render();
  };
- recognition.onerror=event=>{if(session===s && s.recognition===recognition)terminate('idle',speechError(event.error));};
+ recognition.onerror=event=>{if(session===s && s.recognition===recognition){diagnostic('Etapa: serviço de reconhecimento.');terminate('idle',speechError(event.error));}};
  recognition.onend=()=>{
   if(session!==s || s.recognition!==recognition)return;
   s.recognition=null;
@@ -67,38 +68,53 @@ function launch(s){
  startTrackRecognition(recognition,s.stream);
 }
 $('speechStart').addEventListener('click',async()=>{
- if(!Recognition || mode==='running')return;
+ if(!supported || mode==='running')return;
  if(!$('speechConsent').checked){status('Confirme a autorização e o processamento de áudio antes de iniciar.');return;}
  const lang=$('speechLang').value;if(!LANGUAGES.includes(lang))return;
  if(mode==='idle' && !state.segments.length){state=createTranscript();nextStart=0;}
  if(Date.now()-state.startedAt>=MAX_SESSION_MS){status('Limpe a transcrição para iniciar outra sessão de até uma hora.');return;}
  const s={lang,restarts:0,recognition:null,stream:null,context:null,source:null,tabId:null,videoId:extractVideoId($('liveUrl').value)};
- session=s;mode='running';controls();status('Solicitando captura de áudio da aba...');
+ session=s;mode='running';controls();diagnostic('');status('Solicitando captura de áudio da aba...');
  timer=setTimeout(()=>terminate('idle','Limite de uma hora atingido.'),MAX_SESSION_MS-(Date.now()-state.startedAt));
+ let stage='reprodução';
  try{
+  // Initiate AudioContext in the button gesture, before awaiting tab APIs.
+  s.context=new AudioContext();
+  const playbackReady=s.context.resume().then(()=>true,()=>false);
+  stage='identificação da aba';
   const [tab]=await chrome.tabs.query({active:true,lastFocusedWindow:true});
   if(session!==s)return;
   s.tabId=validateCaptureTab(tab,$('liveUrl').value);
-  const streamId=await chrome.tabCapture.getMediaStreamId({targetTabId:s.tabId});
+  stage='autorização de captura';
+  if(chrome.tabCapture.getCapturedTabs){
+   const captures=await chrome.tabCapture.getCapturedTabs();
+   if(session!==s)return;
+   if(captures.some(c=>c.tabId===s.tabId && ['active','pending'].includes(c.status)))throw new Error('Captura concorrente');
+  }
+  const streamId=await acquireWithTimeout(chrome.tabCapture.getMediaStreamId({targetTabId:s.tabId}));
   if(session!==s)return;
-  const stream=await navigator.mediaDevices.getUserMedia(tabAudioConstraints(streamId));
+  stage='abertura da trilha de áudio';
+  const stream=await acquireWithTimeout(navigator.mediaDevices.getUserMedia(tabAudioConstraints(streamId)),12000,late=>releaseAudio({stream:late}));
   if(session!==s){releaseAudio({stream});return;}
   s.stream=stream;
+  stage='validação da trilha';
   const track=liveAudioTrack(stream);
   track.addEventListener('ended',()=>{if(session===s)terminate('idle','O compartilhamento de áudio da aba terminou.');},{once:true});
+  stage='validação da aba';
   const current=await chrome.tabs.get(s.tabId);
   if(session!==s)return;
   validateCaptureTab(current,'https://www.youtube.com/watch?v='+s.videoId);
   // Chrome tab capture redirects audio away from speakers; reconnect playback.
-  s.context=new AudioContext();
+  stage='reprodução';
   s.source=s.context.createMediaStreamSource(stream);
   s.source.connect(s.context.destination);
-  await s.context.resume();
+  await acquireWithTimeout(playbackReady,5000);
   if(session!==s)return;
   if(s.context.state!=='running')throw new Error('Não foi possível preservar a reprodução de áudio.');
+  stage='reconhecimento';
   launch(s);
  }catch(e){
-  if(session===s)terminate('idle','Não foi possível capturar o áudio. Abra a live, clique no ícone do LivePilot AI na barra do Chrome e tente novamente. Confira permissões e versão do navegador. Nenhum microfone será utilizado.');
+  if(session===s){diagnostic(captureDiagnostic(stage,e));terminate('idle','Não foi possível iniciar a transcrição. Nenhum microfone será utilizado.');}
  }
 });
 $('speechPause').addEventListener('click',()=>terminate('paused','Pausado. Entrada de áudio interrompida; trecho provisório descartado.'));
@@ -126,5 +142,5 @@ chrome.tabs.onUpdated.addListener((tabId,change)=>{
 });
 chrome.tabs.onRemoved.addListener(tabId=>{if(session?.tabId===tabId)terminate('idle','A aba foi fechada.');});
 window.addEventListener('pagehide',()=>terminate('idle','Painel fechado.'));
-if(!supported)status('Captura de áudio ou reconhecimento de trilha indisponível. Use Chrome 135+ ou entrada manual.');
+if(!supported){status('Captura de áudio ou reconhecimento indisponível. Use Chrome 135+ ou entrada manual.');diagnostic('APIs: reconhecimento '+(Recognition?'OK':'ausente')+' · tabCapture '+(chrome.tabCapture?.getMediaStreamId?'OK':'ausente')+' · MediaDevices '+(navigator.mediaDevices?.getUserMedia?'OK':'ausente'));}
 controls();render();

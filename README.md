@@ -2,7 +2,7 @@
 
 Extensão open source para acompanhar lives do YouTube, compreender seu contexto e apoiar a participação no chat com IA.
 
-**Estado: MVP 3 — 0.3.1 (experimental).** Chat público validado na primeira consulta real em Chrome (0.2.1). Captura de áudio de aba autorizada e inserção manual implementadas; validação de áudio real pendente. OAuth, IA e publicação ainda não implementados.
+**Estado: MVP 3 — 0.3.2 (experimental).** Chat público validado na primeira consulta real em Chrome (0.2.1). Captura de áudio de aba autorizada e inserção manual implementadas; validação de áudio real pendente. OAuth, IA e publicação ainda não implementados.
 
 ## Instalação local (Chrome)
 
@@ -22,7 +22,7 @@ O histórico inicial recente também é exibido. O painel conserva até 200 mens
 
 ## Transcrição (MVP 3)
 
-Consulte [configuração e teste de transcrição](docs/TRANSCRIPTION-SETUP.md). A versão 0.3.1 substitui a entrada padrão pelo áudio da aba ativa correspondente à live. Requer autorização da fonte e respeito às condições da plataforma; não usa microfone, não grava mídia e não requer chave adicional. Reconhecimento pelo Chrome pode ser remoto. Pausa, retomada, parada, entrada manual e exportações TXT/SRT aproximadas. Janela de 500 trechos. Validação real de captura pendente.
+Consulte [configuração e teste de transcrição](docs/TRANSCRIPTION-SETUP.md). A versão 0.3.2 mantém a captura de aba e acrescenta diagnóstico de falhas; substitui a entrada padrão pelo áudio da aba ativa correspondente à live. Requer autorização da fonte e respeito às condições da plataforma; não usa microfone, não grava mídia e não requer chave adicional. Reconhecimento pelo Chrome pode ser remoto. Pausa, retomada, parada, entrada manual e exportações TXT/SRT aproximadas. Janela de 500 trechos. Validação real de captura pendente.
 
 ## Visão do produto
 

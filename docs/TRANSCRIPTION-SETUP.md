@@ -12,3 +12,7 @@ Requer Chrome desktop 135+ e fonte cuja captura/transcrição seja permitida. As
 Se houver falha, clique novamente no ícone da extensão na aba correta; não conceda acesso ao microfone. Políticas administrativas podem impedir captura ou reconhecimento. Não contorne bloqueios. A transcrição pode ser processada remotamente pelo Chrome. Nenhum áudio é armazenado. Idioma manual. Validação real pendente.
 
 Referências: https://developer.chrome.com/docs/extensions/reference/api/tabCapture/ ; https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition/start ; https://developers.google.com/youtube/terms/developer-policies/
+
+## Diagnóstico 0.3.2
+
+Clique no ícone L da extensão na aba autorizada (não somente no botão genérico de painel lateral). Confira a URL. Se ocorrer falha, copie a linha Etapa e o tipo de erro. A captura pode conflitar com outra extensão que esteja usando a mesma aba. Encerre somente capturas que você iniciou; não contorne políticas administrativas. A abertura da trilha tem timeout e libera resultados tardios. Validação prática pendente.

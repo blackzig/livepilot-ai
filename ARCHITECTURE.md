@@ -32,3 +32,7 @@ A identificação usa tabs.query({active:true,lastFocusedWindow:true}) e permiss
 ## MVP 3
 
 transcript.mjs contém estado limitado, formatação TXT/SRT e normalização. tab-audio.mjs valida aba e constrói restrições de áudio tab; speech.mjs solicita stream ID via chrome.tabCapture, consome áudio via getUserMedia com origem tab e usa SpeechRecognition.start(audioTrack) (Chrome desktop 135+). AudioContext reconecta saída aos alto-falantes. Sem microfone ou captura de vídeo. Parada, pausa, navegação e fechamento liberam stream. Reconhecimento pode ser remoto. Chat e transcrição independentes até MVP 4. Uso somente quando direitos e condições da plataforma permitirem.
+
+## 0.3.2
+
+Ação de toolbar registrada explicitamente; diagnóstico por etapa com mensagens sanitizadas, checagem de capturas pendentes da própria extensão, timeout de abertura da trilha e inicialização do AudioContext no gesto do usuário. Nenhuma nova permissão ou fallback de microfone. Causa específica do erro observado em 0.3.1 não confirmada.

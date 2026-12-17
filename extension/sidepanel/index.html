@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LivePilot AI</title><link rel="stylesheet" href="style.css"></head>
-<body><header><h1>LivePilot AI</h1><p>MVP 3 · v0.3.1</p></header>
+<body><header><h1>LivePilot AI</h1><p>MVP 3 · v0.3.2</p></header>
 <main>
 <section><h2>Vídeo</h2><button id="identify">Identificar vídeo</button><p id="video" role="status">Inicializando painel...</p><label for="liveUrl">URL do vídeo ou live</label><input id="liveUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." maxlength="2048"><button id="validateUrl" class="secondary">Validar URL colada</button><p class="note">Se a identificação automática falhar, copie o endereço da barra do YouTube, cole aqui e valide. A URL não confirma se o vídeo está ao vivo.</p></section>
 <section><h2>Seu nome ou @usuário</h2><label for="alias">Identificador de menções</label><input id="alias" maxlength="80" placeholder="@seuusuario"><div class="actions"><button id="save">Salvar</button><button id="clear" class="secondary">Apagar</button></div><p id="saved" role="status"></p></section>
@@ -18,7 +18,7 @@
 <label for="speechLang">Idioma da fala</label><select id="speechLang"><option value="pt-BR">Português (Brasil)</option><option value="en-US">Inglês</option><option value="es-ES">Espanhol</option><option value="it-IT">Italiano</option><option value="fr-FR">Francês</option><option value="de-DE">Alemão</option><option value="ja-JP">Japonês</option><option value="ko-KR">Coreano</option><option value="zh-CN">Mandarim</option></select>
 <label><input type="checkbox" id="speechConsent"> Confirmo que tenho as permissões necessárias para capturar e transcrever esta fonte e aceito o processamento pelo serviço de reconhecimento do navegador.</label>
 <div class="actions"><button id="speechStart">Transcrever áudio da aba</button><button id="speechPause" class="secondary" disabled>Pausar</button><button id="speechStop" class="secondary" disabled>Parar</button></div>
-<p id="speechStatus" role="status">Transcrição desligada.</p><p id="speechInterim" class="note" aria-label="Trecho provisório"></p>
+<p id="speechStatus" role="status">Transcrição desligada.</p><p id="speechDiagnostic" class="note" role="status"></p><p id="speechInterim" class="note" aria-label="Trecho provisório"></p>
 <label for="manualTranscript">Inserir trecho autorizado manualmente</label><textarea id="manualTranscript" maxlength="4000" rows="3"></textarea><button id="addTranscript">Adicionar trecho</button>
 <p id="transcriptCount">0 trechos</p><div id="transcriptRows" aria-label="Transcrição"></div>
 <div class="actions"><button id="exportTxt" class="secondary" disabled>Exportar TXT</button><button id="exportSrt" class="secondary" disabled>Exportar SRT</button><button id="clearTranscript" class="secondary">Limpar</button></div>
