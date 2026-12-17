@@ -48,3 +48,5 @@ Native Messaging com.livepilot.ai inicia o mesmo server.mjs em modo --native. Ca
 ## 0.4.2
 
 Configuração normalizada e instruções de análise compartilhadas com o conector. Contexto JSON limitado e válido, fontes vinculadas ao vídeo, menções priorizadas, sessão contínua com autorização explícita e apenas fontes ativas. Intervalo 30–600 s, até 12 consultas ou 1 h, sem sobreposição, sem reenvio de contexto idêntico na sessão, parada em erro. JSON de sugestões validado; renderização por DOM seguro e histórico de 60 itens em memória com deduplicação textual. Preferências sem segredos em chrome.storage.local. Polling limitado para concluir login e fechar exclusivamente callback local identificado. Sem publicação.
+
+0.4.3: sugestões espontâneas após intervalo (padrão 30 min), sorteio de uma categoria habilitada, no máximo um texto baseado na transcrição ativa; menções novas separadas, verificação local de 5 s, sem repetir histórico inicial, mínimo 30 s entre chamadas e limite 12/1 h. Sem publicação automática. Validação real pendente.

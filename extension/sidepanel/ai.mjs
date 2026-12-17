@@ -1,7 +1,7 @@
 import {chatSnapshot} from './panel.mjs';
 import {transcriptSnapshot} from './speech.mjs';
 import {contextForVideo} from '../ai-context.mjs';
-import {normalizeSettings,parseSuggestions,mergeSuggestions,MAX_AUTO_REQUESTS,MAX_AUTO_MS} from '../analysis-config.mjs';
+import {normalizeSettings,parseSuggestions,mergeSuggestions,MAX_AUTO_REQUESTS,MAX_AUTO_MS,LOCAL_CHECK_MS,spontaneousSettings,mentionSettings,pickNewMention,advanceDeadline,migrateSettings} from '../analysis-config.mjs';
 import {extractVideoId} from '../core.mjs';
 const $=id=>document.getElementById(id),status=t=>{$('aiStatus').textContent=t;};
 let connected=false,busy=false,controller=null,nativePort=null,nativeReady=false,auto=null,autoTimer=null,loginTimer=null,loginTab=null,history=[],preferredModel='',lastAnalysis=0,operation='';
@@ -15,7 +15,7 @@ function settings(){
  return normalizeSettings(s);
 }
 function applySettings(s){s=normalizeSettings(s);$('aiPersonality').value=s.personality;$('aiInterval').value=String(s.interval);for(const [k,id] of Object.entries(flags))$(id).checked=s[k];}
-function remember(){chrome.storage.local.set({aiSettings:settings(),aiPreferredModel:preferredModel}).catch(()=>{});}
+function remember(){chrome.storage.local.set({aiSettings:settings(),aiPreferredModel:preferredModel,aiSettingsVersion:2}).catch(()=>{});}
 function controls(){
  const locked=busy||!!auto;
  for(const id of ['aiConnect','aiStatusButton','aiDisconnect','aiPair','aiPreview','aiInput','aiConsent',...configIds])$(id).disabled=locked;
@@ -97,6 +97,7 @@ function renderHistory(){
 function showResult(raw,s,id){
  const parsed=parseSuggestions(raw,s),root=$('aiOutput');root.replaceChildren();
  if(parsed.theme){const p=document.createElement('p');const title=document.createElement('strong');title.textContent='Tema: ';p.append(title,document.createTextNode(parsed.theme));root.append(p);}
+ if(parsed.fallback&&s.kind!=='manual'){status('Resposta fora do formato esperado; nenhuma sugestão adicionada.');return;}
  if(parsed.fallback){const p=document.createElement('p');p.textContent=parsed.fallback;root.append(p);status('Resposta livre recebida. Revise antes de copiar.');return;}
  const merged=mergeSuggestions(history,parsed.suggestions,id);
  history=merged.history;renderHistory();
@@ -131,33 +132,63 @@ function sourcesActive(s,id){
  const c=chatSnapshot(),t=transcriptSnapshot();
  return (s.chat&&c.active&&c.videoId===id)||(s.transcript&&t.active&&t.videoId===id);
 }
-function schedule(session,ms){
- clearTimeout(autoTimer);autoTimer=setTimeout(()=>void tickAuto(session),ms);
- autoStatus('Ativa · '+session.count+'/'+MAX_AUTO_REQUESTS+' consultas · próxima verificação em '+Math.ceil(ms/1000)+' s.');
+function schedule(session){
+ if(auto!==session)return;
+ clearTimeout(autoTimer);autoTimer=setTimeout(()=>void tickAuto(session),LOCAL_CHECK_MS);
+ const seconds=Math.max(0,Math.ceil((session.nextSpontaneous-Date.now())/1000));
+ const spontaneous=session.settings.transcript&&(session.settings.questions||session.settings.observations);
+ autoStatus('Ativa · '+session.count+'/'+MAX_AUTO_REQUESTS+' consultas · '+(spontaneous?'próxima oportunidade espontânea em '+Math.floor(seconds/60)+'m '+seconds%60+'s.':'sugestões espontâneas desligadas.')+(session.settings.chat&&session.settings.mentions?' Menções monitoradas separadamente.':''));
 }
 async function tickAuto(session){
  if(auto!==session)return;
- if(Date.now()-session.startedAt>=MAX_AUTO_MS||session.count>=MAX_AUTO_REQUESTS){stopAuto('Limite da sessão atingido. Autorize nova sessão para continuar.');return;}
+ const now=Date.now();
+ if(now-session.startedAt>=MAX_AUTO_MS||session.count>=MAX_AUTO_REQUESTS){stopAuto('Limite da sessão atingido. Autorize nova sessão para continuar.');return;}
  if(!connected||extractVideoId($('liveUrl').value)!==session.videoId||$('alias').value!==session.alias||!sourcesActive(session.settings,session.videoId)){stopAuto('Fonte, vídeo, identidade ou conexão mudou/encerrou. Autorize novamente.');return;}
- if(busy||Date.now()-lastAnalysis<30000){schedule(session,Math.max(1000,30000-(Date.now()-lastAnalysis)));return;}
- const context=currentContext(true,session.settings,session.videoId);
- if(!context||context===session.lastContext){schedule(session,session.settings.interval*1000);return;}
- session.lastContext=context;session.count++;lastAnalysis=Date.now();
- autoStatus('Analisando conteúdo novo · consulta '+session.count+'/'+MAX_AUTO_REQUESTS+'...');
+ const chat=chatSnapshot(),speech=transcriptSnapshot();
+ const rows=chat.active&&chat.videoId===session.videoId?chat.rows:[];
+ if(!session.chatBaseline&&rows.length){
+  for(const row of rows)if(typeof row.id==='string')session.seenMentions.add(row.id);
+  session.chatBaseline=true;
+ }
+ if(busy||now-lastAnalysis<30000){schedule(session);return;}
+ let s=null,context=null,mention=null;
+ const reactive=mentionSettings(session.settings);
+ // When a spontaneous slot is due, serve it first; otherwise serve new mentions.
+ if(now>=session.nextSpontaneous){
+  session.nextSpontaneous=advanceDeadline(session.nextSpontaneous,now,session.settings.interval*1000);
+  const candidate=spontaneousSettings(session.settings);
+  if(candidate){
+   const text=currentContext(true,candidate,session.videoId);
+   if(text&&text!==session.lastSpontaneous){s=candidate;context=text;session.lastSpontaneous=text;}
+  }
+ }
+ if(!context&&reactive&&session.chatBaseline){
+  mention=pickNewMention(rows,session.seenMentions);
+  if(mention){
+   s=reactive;
+   context=contextForVideo({videoId:session.videoId,chat:{...chat,rows:[mention]},speech,alias:session.alias,settings:s,activeOnly:true});
+   if(context){session.seenMentions.add(mention.id);if(session.seenMentions.size>5000)session.seenMentions.delete(session.seenMentions.values().next().value);}
+  }
+ }
+ if(!context){schedule(session);return;}
+ session.count++;lastAnalysis=Date.now();
+ autoStatus((s.kind==='mention'?'Preparando resposta à menção':'Preparando uma sugestão espontânea')+' · consulta '+session.count+'/'+MAX_AUTO_REQUESTS+'...');
  await run(async()=>{
-  const result=await call('analyze',{model:session.model,context,settings:session.settings});
+  const result=await call('analyze',{model:session.model,context,settings:s});
   if(auto!==session)return;
-  if(extractVideoId($('liveUrl').value)!==session.videoId||$('alias').value!==session.alias){stopAuto('Vídeo ou identidade alterada. Resultado descartado.');return;}
-  showResult(result.text,session.settings,session.videoId);
+  if(extractVideoId($('liveUrl').value)!==session.videoId||$('alias').value!==session.alias||!sourcesActive(session.settings,session.videoId)){stopAuto('Fonte, vídeo ou identidade alterada. Resultado descartado.');return;}
+  showResult(result.text,s,session.videoId);
  },{kind:'auto',onError:message=>{if(auto===session)stopAuto('Análise interrompida: '+message);}});
- if(auto===session)schedule(session,session.settings.interval*1000);
+ if(auto===session)schedule(session);
 }
 $('aiAutoStart').addEventListener('click',()=>{
  if(auto||busy||!connected||!$('aiAutoConsent').checked||!$('aiModel').value)return;
  const id=extractVideoId($('liveUrl').value),s=settings();
- if(!id||!sourcesActive(s,id)||(!s.questions&&!s.observations&&!(s.mentions&&s.chat))){autoStatus('Inicie uma fonte selecionada e escolha ao menos um tipo de sugestão.');return;}
- auto={videoId:id,alias:$('alias').value,settings:s,model:$('aiModel').value,startedAt:Date.now(),count:0,lastContext:null};
- controls();void tickAuto(auto);
+ if(!id||!sourcesActive(s,id)||(!(s.transcript&&(s.questions||s.observations))&&!(s.mentions&&s.chat))){autoStatus('Inicie uma fonte selecionada e escolha ao menos um tipo de sugestão.');return;}
+ const now=Date.now(),chat=chatSnapshot();
+ const rows=chat.active&&chat.videoId===id?chat.rows:[];
+ auto={videoId:id,alias:$('alias').value,settings:s,model:$('aiModel').value,startedAt:now,count:0,nextSpontaneous:now+s.interval*1000,lastSpontaneous:null,seenMentions:new Set(rows.map(r=>r.id).filter(x=>typeof x==='string')),chatBaseline:rows.length>0};
+ controls();schedule(auto);
 });
 $('aiAutoStop').addEventListener('click',()=>stopAuto());
 $('liveUrl').addEventListener('input',()=>{if(auto)stopAuto('URL alterada. Autorize novamente.');renderHistory();});
@@ -203,5 +234,5 @@ function startNative(){
 $('nativeRetry').addEventListener('click',startNative);
 
 window.addEventListener('pagehide',()=>{stopLogin();if(auto)stopAuto();controller?.abort();nativePort?.disconnect();});
-try{const saved=await chrome.storage.local.get(['aiSettings','aiPreferredModel']);applySettings(saved.aiSettings);preferredModel=typeof saved.aiPreferredModel==='string'?saved.aiPreferredModel:'';}catch{applySettings({});}
+try{const saved=await chrome.storage.local.get(['aiSettings','aiPreferredModel','aiSettingsVersion']);applySettings(migrateSettings(saved.aiSettings,saved.aiSettingsVersion));preferredModel=typeof saved.aiPreferredModel==='string'?saved.aiPreferredModel:'';remember();}catch{applySettings({});}
 controls();startNative();

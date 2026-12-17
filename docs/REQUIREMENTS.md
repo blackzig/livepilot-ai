@@ -34,3 +34,5 @@
 - RF13: análise contínua opt-in vinculada à live e fontes ativas, personalidade e intervalo configuráveis, modelo preferido, atualização de login.
 - RF14: sugestões individuais editáveis/copiáveis, histórico temporário, deduplicação, prioridade de menções.
 - RNF08: 12 consultas ou 1 hora, mínimo 30 s, sem sobreposição/retry após erro, consentimento não persistente, parada, sem publicação.
+
+0.4.3: sugestões espontâneas após intervalo (padrão 30 min), sorteio de uma categoria habilitada, no máximo um texto baseado na transcrição ativa; menções novas separadas, verificação local de 5 s, sem repetir histórico inicial, mínimo 30 s entre chamadas e limite 12/1 h. Sem publicação automática. Validação real pendente.

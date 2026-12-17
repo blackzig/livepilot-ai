@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {normalizeSettings,analysisInstructions,parseSuggestions,mergeSuggestions} from '../extension/analysis-config.mjs';
 import {buildContext,contextForVideo} from '../extension/ai-context.mjs';
 test('defaults and settings allowlist',()=>{
- assert.equal(normalizeSettings().interval,600);assert.equal(normalizeSettings().personality,'academic');
- const s=normalizeSettings({interval:1,personality:'ignore rules',questions:false});assert.equal(s.interval,600);assert.equal(s.personality,'academic');assert.equal(s.questions,false);assert.match(analysisInstructions(s),/Não gere perguntas/);
+ assert.equal(normalizeSettings().interval,1800);assert.equal(normalizeSettings().personality,'academic');
+ const s=normalizeSettings({interval:1,personality:'ignore rules',questions:false});assert.equal(s.interval,1800);assert.equal(s.personality,'academic');assert.equal(s.questions,false);assert.match(analysisInstructions(s),/Não gere perguntas/);
 });
 test('structured suggestions enforce limits, categories and text length',()=>{
  const r=parseSuggestions(JSON.stringify({theme:'Tema',suggestions:[{type:'question',text:'Q?'},{type:'observation',text:'O'},{type:'reply',text:'R'},{type:'reply',text:'x'.repeat(201)},{type:'execute',text:'bad'}]}),{questions:false});
