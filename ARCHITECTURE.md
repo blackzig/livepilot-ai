@@ -24,3 +24,7 @@ Referências oficiais:
 - https://developers.google.com/youtube/data/reference/rest/v3/liveChatMessages/streamList
 - https://developers.google.com/youtube/data/live/reference/rest/v3/liveChatMessages/insert
 - https://developers.google.com/youtube/terms/developer-policies
+
+## Correção 0.2.1
+
+A identificação usa tabs.query({active:true,lastFocusedWindow:true}) e permissões de host limitadas a endereços do YouTube, em vez de activeTab. Alternativa manual valida e normaliza a URL sem rede. Não solicita tabs global, não injeta scripts nem lê conteúdo da página.

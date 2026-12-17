@@ -1,18 +1,36 @@
 import {extractVideoId, detectsMention} from '../core.mjs';
+import {activeVideo, manualVideo} from '../video-source.mjs';
 import {monitorChat} from '../youtube.mjs';
 const $ = id => document.getElementById(id);
 const status = (id, message) => { $(id).textContent = message; };
+let identifying=false;
 async function identify() {
+  if (identifying || $('start').disabled) return;
+  identifying=true;
+  $('identify').disabled=true;
+  status('video','Consultando a aba ativa...');
   try {
-    const [tab] = await chrome.tabs.query({active:true,currentWindow:true});
-    const id = extractVideoId(tab?.url);
-    if (id && !$('start').disabled) $('liveUrl').value = tab.url;
-    status('video', id ? 'ID do vídeo: ' + id : 'Abra um vídeo do YouTube e clique no ícone da extensão para conceder acesso à aba.');
+    const {video,reason}=await activeVideo(chrome.tabs);
+    if ($('start').disabled) return;
+    if (video) {
+      $('liveUrl').value=video.url;
+      status('video','ID do vídeo: '+video.id);
+    } else {
+      status('video',reason==='unavailable'?'URL indisponível. Confira o acesso da extensão ao YouTube ou cole a URL abaixo.':'A aba ativa não contém uma URL de vídeo reconhecida. Cole o endereço abaixo.');
+    }
   } catch {
-    status('video','Não foi possível consultar a aba ativa.');
+    status('video','Não foi possível consultar a aba ativa. Cole a URL abaixo.');
+  } finally {
+    identifying=false;
+    $('identify').disabled=$('start').disabled;
   }
 }
 $('identify').addEventListener('click', identify);
+$('validateUrl').addEventListener('click',()=>{
+  const video=manualVideo($('liveUrl').value);
+  status('video',video?'ID do vídeo: '+video.id:'URL inválida. Cole um endereço de vídeo do YouTube.');
+});
+$('liveUrl').addEventListener('input',()=>status('video','URL alterada. Clique em Validar URL colada.'));
 $('save').addEventListener('click', async () => {
   const alias = $('alias').value.trim();
   if (!alias || alias === '@') return status('saved','Informe um identificador válido.');
@@ -61,7 +79,7 @@ function renderChat() {
   $('chatRows').replaceChildren(fragment);
 }
 function busy(value) {
-  for (const id of ['start','liveUrl','apiKey','identify','alias','save','clear']) $(id).disabled=value;
+  for (const id of ['start','liveUrl','apiKey','identify','validateUrl','alias','save','clear']) $(id).disabled=value;
   $('stop').disabled=!value;
 }
 function stop(clear=false) {

@@ -2,7 +2,7 @@
 
 Extensão open source para acompanhar lives do YouTube, compreender seu contexto e apoiar a participação no chat com IA.
 
-**Estado: MVP 2 — 0.2.0 (experimental).** Implementa leitura de chats públicos pela API oficial com chave própria, detecção de menções e simulação local. Validação com live real e Chrome ainda pendente. OAuth, transcrição, IA e publicação não estão implementados.
+**Estado: MVP 2 — 0.2.1 (experimental).** Implementa leitura de chats públicos pela API oficial com chave própria, detecção de menções e simulação local. Validação com live real e Chrome ainda pendente. OAuth, transcrição, IA e publicação não estão implementados.
 
 ## Instalação local (Chrome)
 
@@ -10,7 +10,7 @@ Extensão open source para acompanhar lives do YouTube, compreender seu contexto
 2. Abra `chrome://extensions` e habilite o modo desenvolvedor.
 3. Clique em **Carregar sem compactação** e escolha a pasta `extension`.
 4. Abra uma live no YouTube e clique no ícone LivePilot AI.
-5. No painel lateral, clique em **Identificar vídeo**. Configure seu @usuário ou nome e teste uma mensagem manualmente.
+5. No painel lateral, clique em **Identificar vídeo** ou cole a URL no campo Vídeo e clique em **Validar URL colada**. Configure seu @usuário ou nome e teste uma mensagem manualmente.
 
 Chrome 116+ é o alvo inicial (Chrome 116 para MVP 1; MVP 2 requer Chrome 116+ com AbortSignal.any e timeout; use versão atualizada). Edge será validado separadamente.
 

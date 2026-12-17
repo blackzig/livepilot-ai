@@ -17,3 +17,5 @@ Referências:
 - https://developers.google.com/youtube/data/live/streaming-live-chat
 
 Checklist manual: ainda não executado com credenciais reais.
+
+Se a identificação automática não funcionar, cole a URL na seção Vídeo e clique em Validar URL colada. Confira se o Chrome concedeu acesso da extensão ao YouTube. Não altere políticas administrativas para contornar restrições.

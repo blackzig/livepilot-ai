@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LivePilot AI</title><link rel="stylesheet" href="style.css"></head>
-<body><header><h1>LivePilot AI</h1><p>MVP 2 · experimental</p></header>
+<body><header><h1>LivePilot AI</h1><p>MVP 2 · v0.2.1</p></header>
 <main>
-<section><h2>Vídeo</h2><button id="identify">Identificar vídeo</button><p id="video" role="status">Nenhum vídeo identificado.</p><p class="note">A URL não confirma se o vídeo está ao vivo. Abra o painel pelo ícone na aba desejada.</p></section>
+<section><h2>Vídeo</h2><button id="identify">Identificar vídeo</button><p id="video" role="status">Inicializando painel...</p><label for="liveUrl">URL do vídeo ou live</label><input id="liveUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." maxlength="2048"><button id="validateUrl" class="secondary">Validar URL colada</button><p class="note">Se a identificação automática falhar, copie o endereço da barra do YouTube, cole aqui e valide. A URL não confirma se o vídeo está ao vivo.</p></section>
 <section><h2>Seu nome ou @usuário</h2><label for="alias">Identificador de menções</label><input id="alias" maxlength="80" placeholder="@seuusuario"><div class="actions"><button id="save">Salvar</button><button id="clear" class="secondary">Apagar</button></div><p id="saved" role="status"></p></section>
 <section><h2>Simulador de chat</h2><label for="message">Mensagem de teste (não é enviada ao YouTube)</label><textarea id="message" maxlength="1000" rows="4" placeholder="Digite uma mensagem de exemplo"></textarea><button id="check">Detectar menção</button><p id="result" role="status"></p></section>
 <section><h2>Chat público ao vivo</h2>
-<label for="liveUrl">URL da live (confirme o destino)</label><input id="liveUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." maxlength="2048">
+<p class="note">O monitoramento usa a URL informada na seção Vídeo acima.</p>
 <label for="apiKey">Chave da YouTube Data API v3</label><input id="apiKey" type="password" autocomplete="off" maxlength="256" placeholder="Chave do seu projeto Google Cloud">
 <p class="note">Somente leitura. A chave não é salva; é usada apenas para chamadas à API oficial. Fechar o painel interrompe a sessão. Consultas consomem sua cota.</p>
 <div class="actions"><button id="start">Iniciar monitoramento</button><button id="stop" class="secondary" disabled>Parar</button></div>
