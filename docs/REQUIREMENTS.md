@@ -16,9 +16,9 @@
 - RNF05: cancelar consultas e espera, manter janela de 200 mensagens em memória, não persistir chave ou chat.
 
 ## MVP 3
-- RF07: reconhecer fala da entrada autorizada do navegador, idioma selecionado, iniciar, pausar, retomar, parar e limpar; alternativa de texto manual.
+- RF07: reconhecer fala da trilha de áudio da aba autorizada, sem microfone, idioma selecionado, iniciar, pausar, retomar, parar e limpar; alternativa de texto manual.
 - RF11: exibir trechos finais e provisórios, exportar TXT/SRT com horários aproximados de sessão.
-- RNF06: consentimento explícito, sem captura de áudio YouTube, sem gravação persistente, até 500 trechos, limite de uma hora para reconhecimento.
+- RNF06: consentimento explícito, captura apenas da aba autorizada e permitida, sem vídeo ou microfone, sem gravação persistente, até 500 trechos, limite de uma hora para reconhecimento.
 
 ## Fases posteriores
 - OAuth somente leitura para chats autorizados; preparar resposta contextualizada.

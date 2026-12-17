@@ -1,12 +1,14 @@
 {
   "manifest_version": 3,
   "name": "LivePilot AI",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Assistente experimental para acompanhamento de lives do YouTube.",
-  "minimum_chrome_version": "116",
+  "minimum_chrome_version": "135",
   "permissions": [
     "sidePanel",
-    "storage"
+    "storage",
+    "activeTab",
+    "tabCapture"
   ],
   "action": {
     "default_title": "Abrir LivePilot AI"

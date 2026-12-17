@@ -2,7 +2,7 @@
 
 Extensão open source para acompanhar lives do YouTube, compreender seu contexto e apoiar a participação no chat com IA.
 
-**Estado: MVP 3 — 0.3.0 (experimental).** Chat público validado na primeira consulta real em Chrome (0.2.1). Transcrição de entrada autorizada e inserção manual implementadas; validação de áudio real pendente. OAuth, IA e publicação ainda não implementados.
+**Estado: MVP 3 — 0.3.1 (experimental).** Chat público validado na primeira consulta real em Chrome (0.2.1). Captura de áudio de aba autorizada e inserção manual implementadas; validação de áudio real pendente. OAuth, IA e publicação ainda não implementados.
 
 ## Instalação local (Chrome)
 
@@ -12,7 +12,7 @@ Extensão open source para acompanhar lives do YouTube, compreender seu contexto
 4. Abra uma live no YouTube e clique no ícone LivePilot AI.
 5. No painel lateral, clique em **Identificar vídeo** ou cole a URL no campo Vídeo e clique em **Validar URL colada**. Configure seu @usuário ou nome e teste uma mensagem manualmente.
 
-Chrome 116+ é o alvo inicial (Chrome 116 para MVP 1; MVP 2 requer Chrome 116+ com AbortSignal.any e timeout; use versão atualizada). Edge será validado separadamente.
+Chrome desktop 135+ é necessário para reconhecimento a partir de uma trilha de áudio. Edge ainda não validado.
 
 ## Monitorar chat público (MVP 2)
 
@@ -22,7 +22,7 @@ O histórico inicial recente também é exibido. O painel conserva até 200 mens
 
 ## Transcrição (MVP 3)
 
-Consulte [configuração e teste de transcrição](docs/TRANSCRIPTION-SETUP.md). Use entrada de áudio padrão do Chrome (microfone ou fonte original autorizada), selecione idioma, confirme autorização e inicie. O reconhecimento de voz depende do navegador e pode processar áudio remotamente; não requer chave adicional. Não captura áudio de abas do YouTube. Entrada manual alternativa, trechos finais e provisórios, pausa, parada, exportação TXT/SRT e limpeza. Horários aproximados relativos à sessão. Janela de 500 trechos; não há armazenamento de áudio nem de transcrição em disco salvo exportação voluntária.
+Consulte [configuração e teste de transcrição](docs/TRANSCRIPTION-SETUP.md). A versão 0.3.1 substitui a entrada padrão pelo áudio da aba ativa correspondente à live. Requer autorização da fonte e respeito às condições da plataforma; não usa microfone, não grava mídia e não requer chave adicional. Reconhecimento pelo Chrome pode ser remoto. Pausa, retomada, parada, entrada manual e exportações TXT/SRT aproximadas. Janela de 500 trechos. Validação real de captura pendente.
 
 ## Visão do produto
 

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LivePilot AI</title><link rel="stylesheet" href="style.css"></head>
-<body><header><h1>LivePilot AI</h1><p>MVP 3 · v0.3.0</p></header>
+<body><header><h1>LivePilot AI</h1><p>MVP 3 · v0.3.1</p></header>
 <main>
 <section><h2>Vídeo</h2><button id="identify">Identificar vídeo</button><p id="video" role="status">Inicializando painel...</p><label for="liveUrl">URL do vídeo ou live</label><input id="liveUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." maxlength="2048"><button id="validateUrl" class="secondary">Validar URL colada</button><p class="note">Se a identificação automática falhar, copie o endereço da barra do YouTube, cole aqui e valide. A URL não confirma se o vídeo está ao vivo.</p></section>
 <section><h2>Seu nome ou @usuário</h2><label for="alias">Identificador de menções</label><input id="alias" maxlength="80" placeholder="@seuusuario"><div class="actions"><button id="save">Salvar</button><button id="clear" class="secondary">Apagar</button></div><p id="saved" role="status"></p></section>
@@ -13,11 +13,11 @@
 <p id="chatStatus" role="status">Monitoramento desligado.</p><p id="chatTitle"></p>
 <div class="actions"><label><input id="mentionsOnly" type="checkbox"> Apenas menções</label><button id="clearChat" class="secondary">Limpar e parar</button></div>
 <p id="counts" aria-live="polite">0 mensagens</p><div id="chatRows" aria-label="Mensagens recentes"></div>
-</section><section><h2>Transcrição autorizada</h2>
-<p class="note">Reconhecimento de fala da entrada de áudio padrão do Chrome, não da aba do YouTube. Use apenas fala própria ou fonte original autorizada. O navegador pode transmitir áudio ao seu serviço de reconhecimento. Não use para extrair áudio do YouTube.</p>
+</section><section><h2>Transcrição do áudio da live</h2>
+<p class="note">Captura somente o áudio da aba ativa correspondente à URL da live, sem microfone. Use apenas conteúdo cuja captura e transcrição sejam permitidas pelo titular e pelas condições da plataforma. O navegador pode transmitir áudio ao serviço de reconhecimento.</p>
 <label for="speechLang">Idioma da fala</label><select id="speechLang"><option value="pt-BR">Português (Brasil)</option><option value="en-US">Inglês</option><option value="es-ES">Espanhol</option><option value="it-IT">Italiano</option><option value="fr-FR">Francês</option><option value="de-DE">Alemão</option><option value="ja-JP">Japonês</option><option value="ko-KR">Coreano</option><option value="zh-CN">Mandarim</option></select>
-<label><input type="checkbox" id="speechConsent"> Confirmo que a fonte é autorizada e aceito o processamento de áudio pelo serviço de reconhecimento do navegador.</label>
-<div class="actions"><button id="speechStart">Iniciar transcrição</button><button id="speechPause" class="secondary" disabled>Pausar</button><button id="speechStop" class="secondary" disabled>Parar</button></div>
+<label><input type="checkbox" id="speechConsent"> Confirmo que tenho as permissões necessárias para capturar e transcrever esta fonte e aceito o processamento pelo serviço de reconhecimento do navegador.</label>
+<div class="actions"><button id="speechStart">Transcrever áudio da aba</button><button id="speechPause" class="secondary" disabled>Pausar</button><button id="speechStop" class="secondary" disabled>Parar</button></div>
 <p id="speechStatus" role="status">Transcrição desligada.</p><p id="speechInterim" class="note" aria-label="Trecho provisório"></p>
 <label for="manualTranscript">Inserir trecho autorizado manualmente</label><textarea id="manualTranscript" maxlength="4000" rows="3"></textarea><button id="addTranscript">Adicionar trecho</button>
 <p id="transcriptCount">0 trechos</p><div id="transcriptRows" aria-label="Transcrição"></div>
