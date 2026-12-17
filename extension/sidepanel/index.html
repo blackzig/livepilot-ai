@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LivePilot AI</title><link rel="stylesheet" href="style.css"></head>
+<body><header><h1>LivePilot AI</h1><p>MVP 1 · experimental</p></header>
+<main>
+<section><h2>Vídeo</h2><button id="identify">Identificar vídeo</button><p id="video" role="status">Nenhum vídeo identificado.</p><p class="note">A URL não confirma se o vídeo está ao vivo. Abra o painel pelo ícone na aba desejada.</p></section>
+<section><h2>Seu nome ou @usuário</h2><label for="alias">Identificador de menções</label><input id="alias" maxlength="80" placeholder="@seuusuario"><div class="actions"><button id="save">Salvar</button><button id="clear" class="secondary">Apagar</button></div><p id="saved" role="status"></p></section>
+<section><h2>Simulador de chat</h2><label for="message">Mensagem de teste (não é enviada ao YouTube)</label><textarea id="message" maxlength="1000" rows="4" placeholder="Digite uma mensagem de exemplo"></textarea><button id="check">Detectar menção</button><p id="result" role="status"></p></section>
+<section><h2>Próximos recursos</h2><p class="note">Chat real, transcrição, IA e publicação: ainda não disponíveis.</p></section>
+</main><script type="module" src="panel.mjs"></script></body></html>
