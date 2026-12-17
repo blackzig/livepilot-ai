@@ -44,3 +44,7 @@ Conector Node.js 22+ em loopback, registro dinâmico e callback OAuth oficial, v
 ## 0.4.1
 
 Native Messaging com.livepilot.ai inicia o mesmo server.mjs em modo --native. Canal stdout usa mensagens JSON com prefixo uint32 little endian; stdin não aceita comandos. Pareamento é entregue após bind loopback. Conector é vinculado ao ciclo de vida do painel, modo manual ainda disponível. Instalação única por PowerShell no HKCU com origem específica. Sem serviço de inicialização do Windows. Teste Windows pendente.
+
+## 0.4.2
+
+Configuração normalizada e instruções de análise compartilhadas com o conector. Contexto JSON limitado e válido, fontes vinculadas ao vídeo, menções priorizadas, sessão contínua com autorização explícita e apenas fontes ativas. Intervalo 30–600 s, até 12 consultas ou 1 h, sem sobreposição, sem reenvio de contexto idêntico na sessão, parada em erro. JSON de sugestões validado; renderização por DOM seguro e histórico de 60 itens em memória com deduplicação textual. Preferências sem segredos em chrome.storage.local. Polling limitado para concluir login e fechar exclusivamente callback local identificado. Sem publicação.

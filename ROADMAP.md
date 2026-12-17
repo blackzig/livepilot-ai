@@ -13,4 +13,4 @@
 | MVP 9 | Idiomas e compatibilidade | Tradução, Chrome e Edge testados |
 | MVP 10 | Distribuição | Revisão de segurança, privacidade e políticas das lojas |
 
-MVP 1 e primeira leitura real do chat (MVP 2) validados pelo usuário em Chrome 0.2.1; consultas seguintes, parada, menções reais e OAuth pendentes. MVP 3: primeira transcrição de aba validada pelo usuário em 0.3.2; demais testes pendentes. MVP 4: integração local Sign in with ChatGPT e análise manual publicadas, validação real pendente. Análise automática e publicação permanecem planejadas.
+MVP 1 e primeira leitura real do chat (MVP 2) validados pelo usuário em Chrome 0.2.1; consultas seguintes, parada, menções reais e OAuth pendentes. MVP 3: primeira transcrição de aba validada pelo usuário em 0.3.2; demais testes pendentes. MVP 4: login, catálogo e primeira análise manual validados pelo usuário em 0.4.1. 0.4.2: análise contínua opt-in, preferências e sugestões individuais implementadas; validação real pendente. Publicação permanece planejada.

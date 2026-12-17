@@ -9,7 +9,7 @@ const supported=!!Recognition && !!chrome.tabCapture?.getMediaStreamId && !!navi
 let state=createTranscript(),session=null,mode='idle',timer=null,restartTimer=null;
 let nextStart=0;
 let contextVideoId='';
-export function transcriptSnapshot(){return {videoId:contextVideoId,segments:state.segments.slice()};}
+export function transcriptSnapshot(){return {videoId:contextVideoId,active:mode==='running',segments:state.segments.slice()};}
 function render(){
  const fragment=document.createDocumentFragment();
  for(const s of state.segments.slice().reverse()){

@@ -60,7 +60,7 @@ let controller = null;
 let currentRows = [];
 let total = 0;
 let contextVideoId = '';
-export function chatSnapshot(){return {videoId:contextVideoId,rows:currentRows.slice()};}
+export function chatSnapshot(){return {videoId:contextVideoId,active:!!controller,rows:currentRows.slice()};}
 function renderChat() {
   const rows = $('mentionsOnly').checked ? currentRows.filter(r=>r.mention) : currentRows;
   status('counts', total + ' mensagens recebidas · ' + currentRows.filter(r=>r.mention).length + ' menções recentes · ' + rows.length + ' exibidas');

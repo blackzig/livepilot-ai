@@ -108,7 +108,7 @@ const server=http.createServer(async(req,res)=>{
    try{
     const signal=AbortSignal.any([active.signal,AbortSignal.timeout(120000)]);
     res.on('close',()=>active?.abort());
-    const r=await remote(RESOURCE+'/responses',{method:'POST',headers:{Authorization:'Bearer '+await access(),'Content-Type':'application/json'},body:JSON.stringify(responsePayload(data.model,data.context)),signal});
+    const r=await remote(RESOURCE+'/responses',{method:'POST',headers:{Authorization:'Bearer '+await access(),'Content-Type':'application/json'},body:JSON.stringify(responsePayload(data.model,data.context,data.settings)),signal});
     const text=await readSse(r.body);
     if(!res.destroyed)return json(res,200,{text});
    }finally{active=null;inFlight=false;}

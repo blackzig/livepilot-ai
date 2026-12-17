@@ -29,3 +29,8 @@
 ## MVP 4
 - RF12: conectar conta ChatGPT elegível por OAuth oficial no conector local, listar modelos, analisar contexto manualmente revisado, desconectar.
 - RNF07: sem tokens no navegador, sem OpenRouter, sem cookies de sessão, sem publicação; contexto por vídeo limitado, consentimento por envio, intervalo mínimo de 30 segundos.
+
+## 0.4.2
+- RF13: análise contínua opt-in vinculada à live e fontes ativas, personalidade e intervalo configuráveis, modelo preferido, atualização de login.
+- RF14: sugestões individuais editáveis/copiáveis, histórico temporário, deduplicação, prioridade de menções.
+- RNF08: 12 consultas ou 1 hora, mínimo 30 s, sem sobreposição/retry após erro, consentimento não persistente, parada, sem publicação.
