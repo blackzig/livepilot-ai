@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "LivePilot AI",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Assistente experimental para acompanhamento de lives do YouTube.",
   "minimum_chrome_version": "135",
   "permissions": [
@@ -24,6 +24,7 @@
     "https://www.youtube.com/*",
     "https://youtube.com/*",
     "https://m.youtube.com/*",
-    "https://youtu.be/*"
+    "https://youtu.be/*",
+    "http://127.0.0.1/*"
   ]
 }

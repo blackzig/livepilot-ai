@@ -13,7 +13,7 @@ Adaptador youtube.mjs com GET exclusivamente para youtube.googleapis.com. Chave 
 - YouTube adapter: videos.list (liveStreamingDetails.activeLiveChatId), liveChatMessages.list ou streamList, insert somente com confirmação individual. OAuth com escopos mínimos, limites e tratamento de erros. Diferenciar vídeo comum de live ativa pela API, não pela URL.
 - Transcription adapter: fonte de áudio/texto autorizada, sem contornar termos ou direitos; parar a captura imediatamente quando solicitado.
 - Context engine: janela limitada de mensagens e transcrição; deduplicação por ID e isolamento por live.
-- AI adapter: OpenRouter opt-in, prompts separados de dados externos, saída estruturada e validada.
+- AI adapter: Sign in with ChatGPT opt-in, prompts separados de dados externos, saída estruturada e validada.
 - Review queue: usuário revisa conteúdo e destino; nenhuma publicação por instrução do modelo ou do chat.
 - Storage: preferências locais, histórico desligado por padrão; credenciais efêmeras quando possível.
 
@@ -36,3 +36,7 @@ transcript.mjs contém estado limitado, formatação TXT/SRT e normalização. t
 ## 0.3.2
 
 Ação de toolbar registrada explicitamente; diagnóstico por etapa com mensagens sanitizadas, checagem de capturas pendentes da própria extensão, timeout de abertura da trilha e inicialização do AudioContext no gesto do usuário. Nenhuma nova permissão ou fallback de microfone. Causa específica do erro observado em 0.3.1 não confirmada.
+
+## MVP 4
+
+Conector Node.js 22+ em loopback, registro dinâmico e callback OAuth oficial, validação RS256/JWKS e uso do plano via Responses API pública. Host ID e registro persistidos no perfil local, tokens em memória, renovação serializada, modelos descobertos por conta, stream exige response.completed. Painel usa snapshots vinculados ao vídeo, contexto limitado, revisão e consentimento por análise. Conector não é exposto na rede. Sem OpenRouter, envio automático ou publicação. Perfil separado por argumento CLI; login real pendente.

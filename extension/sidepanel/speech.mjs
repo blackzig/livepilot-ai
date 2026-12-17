@@ -8,6 +8,8 @@ const Recognition=globalThis.SpeechRecognition || globalThis.webkitSpeechRecogni
 const supported=!!Recognition && !!chrome.tabCapture?.getMediaStreamId && !!navigator.mediaDevices?.getUserMedia;
 let state=createTranscript(),session=null,mode='idle',timer=null,restartTimer=null;
 let nextStart=0;
+let contextVideoId='';
+export function transcriptSnapshot(){return {videoId:contextVideoId,segments:state.segments.slice()};}
 function render(){
  const fragment=document.createDocumentFragment();
  for(const s of state.segments.slice().reverse()){
@@ -74,6 +76,8 @@ $('speechStart').addEventListener('click',async()=>{
  if(mode==='idle' && !state.segments.length){state=createTranscript();nextStart=0;}
  if(Date.now()-state.startedAt>=MAX_SESSION_MS){status('Limpe a transcrição para iniciar outra sessão de até uma hora.');return;}
  const s={lang,restarts:0,recognition:null,stream:null,context:null,source:null,tabId:null,videoId:extractVideoId($('liveUrl').value)};
+ if(contextVideoId!==s.videoId){state=createTranscript();nextStart=0;render();}
+ contextVideoId=s.videoId;
  session=s;mode='running';controls();diagnostic('');status('Solicitando captura de áudio da aba...');
  timer=setTimeout(()=>terminate('idle','Limite de uma hora atingido.'),MAX_SESSION_MS-(Date.now()-state.startedAt));
  let stage='reprodução';
@@ -121,14 +125,16 @@ $('speechPause').addEventListener('click',()=>terminate('paused','Pausado. Entra
 $('speechStop').addEventListener('click',()=>terminate('idle','Transcrição interrompida. Trecho provisório descartado.'));
 $('addTranscript').addEventListener('click',()=>{
  if(mode==='running')return;
- if(!state.segments.length){state=createTranscript();nextStart=0;}
+ const manualId=extractVideoId($('liveUrl').value);
+ if(!manualId){status('Informe uma URL válida para associar o trecho.');return;}
+ if(!state.segments.length||contextVideoId!==manualId){state=createTranscript();nextStart=0;contextVideoId=manualId;}
  const start=Math.max(nextStart,Date.now()-state.startedAt);
  if(appendSegment(state,$('manualTranscript').value,start,start+1)){
   nextStart=start+1;$('manualTranscript').value='';render();status('Trecho manual adicionado.');
  }else status('Informe um trecho de texto.');
 });
 $('clearTranscript').addEventListener('click',()=>{
- terminate('idle','Transcrição apagada.');state=createTranscript();nextStart=0;$('manualTranscript').value='';$('speechConsent').checked=false;render();
+ terminate('idle','Transcrição apagada.');state=createTranscript();nextStart=0;contextVideoId='';$('manualTranscript').value='';$('speechConsent').checked=false;render();
 });
 function download(text,ext){
  const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));

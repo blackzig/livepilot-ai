@@ -59,6 +59,8 @@ try {
 let controller = null;
 let currentRows = [];
 let total = 0;
+let contextVideoId = '';
+export function chatSnapshot(){return {videoId:contextVideoId,rows:currentRows.slice()};}
 function renderChat() {
   const rows = $('mentionsOnly').checked ? currentRows.filter(r=>r.mention) : currentRows;
   status('counts', total + ' mensagens recebidas · ' + currentRows.filter(r=>r.mention).length + ' menções recentes · ' + rows.length + ' exibidas');
@@ -90,7 +92,7 @@ function stop(clear=false) {
   $('apiKey').value='';
   status('chatStatus','Monitoramento interrompido.');
   if (clear) {
-    currentRows=[];total=0;status('chatTitle','');renderChat();
+    currentRows=[];total=0;contextVideoId='';status('chatTitle','');renderChat();
   }
 }
 $('start').addEventListener('click',async()=>{
@@ -101,7 +103,7 @@ $('start').addEventListener('click',async()=>{
   if (!id || !key || !alias || alias==='@') return status('chatStatus','Informe URL válida, chave da API e identificador de menções.');
   const session=new AbortController();
   controller=session;
-  currentRows=[];total=0;renderChat();status('chatTitle','');busy(true);
+  currentRows=[];total=0;contextVideoId=id;renderChat();status('chatTitle','');busy(true);
   status('chatStatus','Consultando a live...');
   $('apiKey').value='';
   try {

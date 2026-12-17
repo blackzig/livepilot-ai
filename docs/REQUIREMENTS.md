@@ -25,3 +25,7 @@
 - RF08: sugerir perguntas e observações; permitir edição e descarte.
 - RF09: publicar mensagens aprovadas pelo usuário com OAuth e controles contra spam.
 - RF10: gerar resumo e verificar fatos sem inventar fontes.
+
+## MVP 4
+- RF12: conectar conta ChatGPT elegível por OAuth oficial no conector local, listar modelos, analisar contexto manualmente revisado, desconectar.
+- RNF07: sem tokens no navegador, sem OpenRouter, sem cookies de sessão, sem publicação; contexto por vídeo limitado, consentimento por envio, intervalo mínimo de 30 segundos.

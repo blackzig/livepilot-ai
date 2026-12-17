@@ -11,3 +11,5 @@ MVP 2 possui acesso de rede limitado ao host oficial da API YouTube. A chave pr�
 Versão 0.2.1: permissões de host adicionais restritas ao YouTube para leitura da URL; sem permissão global tabs, sem injeção de scripts. A alternativa manual funciona mesmo sem acesso à aba.
 
 MVP 3.1: permissões tabCapture e activeTab, captura explícita da aba correspondente à URL informada; getUserMedia restrito à origem tab com stream ID, sem fallback de microfone. Reconhecimento recebe a trilha explicitamente. Pausa, parada e mudança de vídeo encerram captura. Sem gravação de mídia ou publicação. Usar apenas fonte permitida, sem contornar controles de acesso. Teste real pendente.
+
+MVP 4: serviço restrito a 127.0.0.1:14557, pareamento aleatório por processo, validação de Host/origem, OAuth PKCE/state/nonce/JWKS, escopos e identidade, tokens apenas em memória, sem cookies ou endpoints privados. Contexto limitado e revisado, sem execução de instruções do chat, sem ferramentas ou publicação, intervalo mínimo 30 s. Não exponha porta nem código de pareamento. Revogação remota é tentada, não garantida. Teste de integração e auditoria pendentes.

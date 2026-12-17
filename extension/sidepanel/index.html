@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LivePilot AI</title><link rel="stylesheet" href="style.css"></head>
-<body><header><h1>LivePilot AI</h1><p>MVP 3 · v0.3.2</p></header>
+<body><header><h1>LivePilot AI</h1><p>MVP 4 · v0.4.0</p></header>
 <main>
 <section><h2>Vídeo</h2><button id="identify">Identificar vídeo</button><p id="video" role="status">Inicializando painel...</p><label for="liveUrl">URL do vídeo ou live</label><input id="liveUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." maxlength="2048"><button id="validateUrl" class="secondary">Validar URL colada</button><p class="note">Se a identificação automática falhar, copie o endereço da barra do YouTube, cole aqui e valide. A URL não confirma se o vídeo está ao vivo.</p></section>
 <section><h2>Seu nome ou @usuário</h2><label for="alias">Identificador de menções</label><input id="alias" maxlength="80" placeholder="@seuusuario"><div class="actions"><button id="save">Salvar</button><button id="clear" class="secondary">Apagar</button></div><p id="saved" role="status"></p></section>
@@ -22,5 +22,16 @@
 <label for="manualTranscript">Inserir trecho autorizado manualmente</label><textarea id="manualTranscript" maxlength="4000" rows="3"></textarea><button id="addTranscript">Adicionar trecho</button>
 <p id="transcriptCount">0 trechos</p><div id="transcriptRows" aria-label="Transcrição"></div>
 <div class="actions"><button id="exportTxt" class="secondary" disabled>Exportar TXT</button><button id="exportSrt" class="secondary" disabled>Exportar SRT</button><button id="clearTranscript" class="secondary">Limpar</button></div>
-<p class="note">Horários aproximados desde o início da sessão, não sincronizados ao vídeo. Até 500 trechos em memória; exportação voluntária. Sem armazenamento de áudio.</p></section><section><h2>Próximos recursos</h2><p class="note">OAuth, IA e publicação: ainda não disponíveis.</p></section>
-</main><script type="module" src="panel.mjs"></script><script type="module" src="speech.mjs"></script></body></html>
+<p class="note">Horários aproximados desde o início da sessão, não sincronizados ao vídeo. Até 500 trechos em memória; exportação voluntária. Sem armazenamento de áudio.</p></section><section><h2>Inteligência artificial — ChatGPT</h2>
+<p class="note">Inicie o conector local com node connector/server.mjs. Use o código de pareamento do terminal, não uma senha ou token do ChatGPT.</p>
+<label for="aiPair">Código de pareamento local</label><input id="aiPair" type="password" autocomplete="off" maxlength="100">
+<div class="actions"><button id="aiConnect" data-oai-siwc-button>Continue with ChatGPT</button><button id="aiStatusButton" class="secondary">Atualizar conexão</button><button id="aiDisconnect" class="secondary">Desconectar</button></div>
+<p id="aiStatus" role="status">Não conectado.</p><a href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer">Gerenciar uso do ChatGPT</a>
+<label for="aiModel">Modelo do seu plano</label><select id="aiModel" disabled><option>Atualize a conexão</option></select>
+<button id="aiPreview">Preparar contexto</button><label for="aiInput">Revise o texto que será enviado (editável)</label><textarea id="aiInput" rows="7" maxlength="10000"></textarea>
+<label><input type="checkbox" id="aiConsent"> Autorizo o envio deste texto à OpenAI e confirmo que seu uso é permitido.</label>
+<button id="aiAnalyze" disabled>Analisar com ChatGPT</button>
+<p class="note">Envio manual, somente texto. Usará o plano elegível da conta selecionada. Não publica no YouTube.</p>
+<pre id="aiOutput" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+</section><section><h2>Próximos recursos</h2><p class="note">OAuth do YouTube, análise automática e publicação: ainda não disponíveis.</p></section>
+</main><script type="module" src="panel.mjs"></script><script type="module" src="speech.mjs"></script><script type="module" src="ai.mjs"></script></body></html>
