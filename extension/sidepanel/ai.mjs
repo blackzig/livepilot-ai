@@ -3,8 +3,9 @@ import {transcriptSnapshot} from './speech.mjs';
 import {buildContext} from '../ai-context.mjs';
 import {extractVideoId} from '../core.mjs';
 const $=id=>document.getElementById(id),status=t=>{$('aiStatus').textContent=t;};
-let connected=false,busy=false,controller=null;
-function controls(){for(const id of ['aiConnect','aiStatusButton','aiDisconnect','aiPair','aiPreview','aiInput','aiConsent'])$(id).disabled=busy;$('aiModel').disabled=busy||!connected||!$('aiModel').value;$('aiAnalyze').disabled=busy||!connected||!$('aiModel').value||!$('aiConsent').checked||!$('aiInput').value.trim();}
+let connected=false,busy=false,controller=null,nativePort=null,nativeReady=false;
+const nativeStatus=t=>{$('nativeStatus').textContent=t;};
+function controls(){for(const id of ['aiConnect','aiStatusButton','aiDisconnect','aiPair','aiPreview','aiInput','aiConsent'])$(id).disabled=busy;$('aiPair').readOnly=nativeReady;$('nativeRetry').disabled=busy||!!nativePort;$('aiModel').disabled=busy||!connected||!$('aiModel').value;$('aiAnalyze').disabled=busy||!connected||!$('aiModel').value||!$('aiConsent').checked||!$('aiInput').value.trim();}
 async function call(path,data={}){
  const pair=$('aiPair').value.trim();if(!pair)throw Error('Informe o código de pareamento do terminal.');
  const res=await fetch('http://127.0.0.1:14557/'+path,{method:'POST',headers:{'Content-Type':'application/json','X-LivePilot-Pair':pair},body:JSON.stringify(data),credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.any([controller.signal,AbortSignal.timeout(125000)])});
@@ -33,5 +34,44 @@ $('aiAnalyze').addEventListener('click',()=>run(async()=>{
  const r=await call('analyze',{model:$('aiModel').value,context:$('aiInput').value});
  $('aiOutput').textContent=r.text;status('Sugestões prontas para revisão. Nada foi publicado.');
 }));
-window.addEventListener('pagehide',()=>controller?.abort());
+function startNative(){
+ if(nativePort||busy)return;
+ if(!chrome.runtime.connectNative){nativeStatus('Native Messaging indisponível. Use o conector manual.');return;}
+ nativeStatus('Iniciando conector local...');
+ let port,reported=false;
+ try{port=chrome.runtime.connectNative('com.livepilot.ai');nativePort=port;}
+ catch{nativeStatus('Não foi possível iniciar. Instale o host Windows ou use o modo manual.');controls();return;}
+ controls();
+ const timer=setTimeout(()=>{
+  if(nativePort!==port||nativeReady)return;
+  reported=true;nativeStatus('Tempo limite ao iniciar. Confira a instalação ou use o modo manual.');
+  port.disconnect();nativePort=null;controls();
+ },10000);
+ port.onMessage.addListener(message=>{
+  if(nativePort!==port)return;
+  if(message?.type==='error'){
+   reported=true;nativeStatus('Conector não iniciou. Confira se a porta 14557 está livre.');
+   clearTimeout(timer);port.disconnect();nativePort=null;controls();return;
+  }
+  if(message?.type==='ready'&&typeof message.pair==='string'&&/^[A-Za-z0-9_-]{43}$/.test(message.pair)){
+   clearTimeout(timer);nativeReady=true;connected=false;showModels([]);
+   $('aiPair').value=message.pair;
+   nativeStatus('Conector iniciado automaticamente e pareado.');
+   status('Conector pronto. Continue with ChatGPT para autenticar.');
+   controls();
+  }
+ });
+ port.onDisconnect.addListener(()=>{
+  const err=chrome.runtime.lastError?.message||'';
+  clearTimeout(timer);
+  if(nativePort!==port)return;
+  nativePort=null;
+  if(nativeReady){nativeReady=false;connected=false;controller?.abort();$('aiPair').value='';showModels([]);$('aiConsent').checked=false;status('Conector encerrado. Conecte novamente.');}
+  if(!reported)nativeStatus(err.includes('not found')?'Host não instalado. Execute a instalação única ou use o modo manual.':'Conector encerrado ou bloqueado. Confira a instalação e as permissões.');
+  controls();
+ });
+}
+$('nativeRetry').addEventListener('click',startNative);
+window.addEventListener('pagehide',()=>{controller?.abort();nativePort?.disconnect();});
 controls();
+startNative();

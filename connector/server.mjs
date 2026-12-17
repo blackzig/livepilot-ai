@@ -4,8 +4,12 @@ import {mkdir,readFile,writeFile,rename} from 'node:fs/promises';
 import {homedir} from 'node:os';
 import {join} from 'node:path';
 import {authorization,callbackParams,verifyIdentity,hasPlan,responsePayload,readSse,random,equal,ISSUER,RESOURCE} from './protocol.mjs';
+import {nativeFrame,nativeOrigin} from './native-protocol.mjs';
+const native=process.argv[2]==='--native';
+const allowedOrigin=native?nativeOrigin(process.argv[3]):null;
+if(native&&!allowedOrigin)throw Error('Origem nativa inválida.');
 const PORT=14557, HOST='127.0.0.1', base='http://'+HOST+':'+PORT,redirect=base+'/auth/callback';
-const profileName=process.argv[2]||'default';
+const profileName=native?'default':process.argv[2]||'default';
 if(!/^[a-zA-Z0-9_-]{1,40}$/.test(profileName))throw Error('Nome de perfil inválido.');
 const dir=join(homedir(),'.livepilot-ai'),file=join(dir,'registration-'+profileName+'.json'),hostFile=join(dir,'host.json');
 await mkdir(dir,{recursive:true,mode:0o700});
@@ -76,6 +80,7 @@ const server=http.createServer(async(req,res)=>{
   finally{authBusy=false;}
  }
  const origin=req.headers.origin;
+ if(native&&origin&&origin!==allowedOrigin)return page(res,403,'Origem inválida.');
  if(origin&&!/^chrome-extension:\/\/[a-p]{32}$/.test(origin))return page(res,403,'Origem inválida.');
  if(origin){res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');res.setHeader('Access-Control-Allow-Methods','POST, OPTIONS');res.setHeader('Access-Control-Allow-Headers','Content-Type, X-LivePilot-Pair');res.setHeader('Access-Control-Allow-Private-Network','true');}
  if(req.method==='OPTIONS'&&origin){res.writeHead(204);return res.end();}
@@ -113,6 +118,33 @@ const server=http.createServer(async(req,res)=>{
  }catch(e){if(!res.destroyed)json(res,400,{error:e instanceof Error&&/^(Conecte|Conexão|Aguarde|Já existe|Modelo|Contexto|Sessão|Limite|Serviço|Resposta|Não foi possível|Conector)/.test(e.message)?e.message:'Operação não concluída. Confira conexão e permissões.'});}
 });
 server.requestTimeout=130000;server.headersTimeout=10000;
-server.listen(PORT,HOST,()=>{console.log('LivePilot AI — conector local. Perfil: '+profileName);console.log('Código de pareamento (somente neste computador): '+pair);console.log('Mantenha esta janela aberta. Ctrl+C para encerrar.');});
-server.on('error',()=>{console.error('Não foi possível iniciar o conector local. Confira se a porta 14557 está livre.');process.exit(1);});
-process.on('SIGINT',async()=>{stopping=true;active?.abort();server.close();if(session){const ok=await revoke();if(!ok)console.log('Revogação remota não confirmada. Revise o acesso nas configurações ChatGPT.');}process.exit(0);});
+function sendNative(message,callback){process.stdout.write(nativeFrame(message),callback);}
+async function shutdown(){
+ if(stopping)return;stopping=true;attempt=null;active?.abort();
+ server.close();
+ if(session){
+  const ok=await revoke();
+  if(!ok)console.error('Revogação remota não confirmada. Revise o acesso nas configurações ChatGPT.');
+ }
+ process.exit(0);
+}
+if(native){
+ process.stdin.on('end',()=>void shutdown());
+ process.stdin.on('error',()=>void shutdown());
+ process.stdout.on('error',()=>void shutdown());
+ process.stdin.resume();
+}
+server.on('error',()=>{
+ const message='Não foi possível iniciar o conector local. Confira se a porta 14557 está livre.';
+ if(native){sendNative({type:'error',message},()=>process.exit(1));}
+ else{console.error(message);process.exit(1);}
+});
+server.listen(PORT,HOST,()=>{
+ if(native)sendNative({type:'ready',pair});
+ else{
+  console.log('LivePilot AI — conector local. Perfil: '+profileName);
+  console.log('Código de pareamento (somente neste computador): '+pair);
+  console.log('Mantenha esta janela aberta. Ctrl+C para encerrar.');
+ }
+});
+process.on('SIGINT',()=>void shutdown());

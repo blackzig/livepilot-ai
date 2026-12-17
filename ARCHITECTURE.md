@@ -40,3 +40,7 @@ Ação de toolbar registrada explicitamente; diagnóstico por etapa com mensagen
 ## MVP 4
 
 Conector Node.js 22+ em loopback, registro dinâmico e callback OAuth oficial, validação RS256/JWKS e uso do plano via Responses API pública. Host ID e registro persistidos no perfil local, tokens em memória, renovação serializada, modelos descobertos por conta, stream exige response.completed. Painel usa snapshots vinculados ao vídeo, contexto limitado, revisão e consentimento por análise. Conector não é exposto na rede. Sem OpenRouter, envio automático ou publicação. Perfil separado por argumento CLI; login real pendente.
+
+## 0.4.1
+
+Native Messaging com.livepilot.ai inicia o mesmo server.mjs em modo --native. Canal stdout usa mensagens JSON com prefixo uint32 little endian; stdin não aceita comandos. Pareamento é entregue após bind loopback. Conector é vinculado ao ciclo de vida do painel, modo manual ainda disponível. Instalação única por PowerShell no HKCU com origem específica. Sem serviço de inicialização do Windows. Teste Windows pendente.

@@ -1,4 +1,4 @@
-# Sign in with ChatGPT — 0.4.0
+# Sign in with ChatGPT — 0.4.1
 
 A integração OSS oficial requer callback HTTP em 127.0.0.1. Instale Node.js 22+ (https://nodejs.org/), atualize a extensão e execute na raiz: `node connector/server.mjs`. Não precisa npm install, chave de API ou OpenRouter. Mantenha o terminal aberto; copie somente o código local para o painel, nunca para terceiros.
 
@@ -15,3 +15,7 @@ Referências:
 - https://developers.openai.com/siwc/token-sharing-open-source/sign-in
 - https://developers.openai.com/siwc/token-sharing-open-source/models-and-inference
 - https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations
+
+## Inicialização automática no Windows
+
+Feche qualquer conector manual (Ctrl+C) e o painel. Atualize o repositório e recarregue a extensão. Na raiz, execute `.\connector\install-native.ps1` e informe o ID exibido em chrome://extensions. O script registra somente o host com.livepilot.ai em HKCU, com origem restrita ao ID informado; não exige administrador. Ao abrir o painel, Chrome inicia o processo Node.js, recebe um código de pareamento pelo canal nativo e encerra o host quando o painel fecha. Tokens continuam apenas em memória, novo login após fechar. Não executa comandos enviados pela extensão. A autorização ChatGPT continua manual. Caso o host não inicie, confira porta livre, ID, Node.js e políticas da organização; não contorne bloqueios. Modo manual permanece disponível. Se mover a pasta ou trocar ID, execute instalação novamente. Para remover, feche painel e execute `.\connector\uninstall-native.ps1`. Revogação remota no encerramento não é garantida; use Desconectar antes de fechar se necessário. Validação real Windows pendente.

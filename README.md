@@ -2,7 +2,7 @@
 
 Extensão open source para acompanhar lives do YouTube, compreender seu contexto e apoiar a participação no chat com IA.
 
-**Estado: MVP 4 — 0.4.0 (experimental).** Chat público e transcrição de aba validados inicialmente pelo usuário; integração oficial Sign in with ChatGPT implementada, teste real pendente. Publicação não implementada.
+**Estado: MVP 4 — 0.4.1 (experimental).** Chat público e transcrição de aba validados inicialmente pelo usuário; integração oficial Sign in with ChatGPT implementada, teste real pendente. Publicação não implementada.
 
 ## Instalação local (Chrome)
 
@@ -26,7 +26,7 @@ Consulte [configuração e teste de transcrição](docs/TRANSCRIPTION-SETUP.md).
 
 ## ChatGPT (MVP 4)
 
-Instale Node.js 22+ e execute na raiz do repositório: `node connector/server.mjs`. Mantenha o terminal aberto. No painel, cole o código de pareamento local, clique Continue with ChatGPT, autorize no site oficial e Atualizar conexão. Selecione modelo disponível, prepare e revise o contexto e autorize cada análise. Veja [configuração](docs/CHATGPT-SETUP.md). Nenhuma chave da OpenAI é necessária no fluxo elegível; uso sujeito a limites do plano. Não usa cookies do ChatGPT. Login real ainda não validado.
+Instale Node.js 22+. No Windows, execute uma vez `.\connector\install-native.ps1` na raiz, informe o ID da extensão e recarregue o Chrome. Ao abrir o painel, o Native Messaging inicia o conector e preenche o pareamento automaticamente. Alternativa manual: `node connector/server.mjs` e código do terminal. Clique Continue with ChatGPT, autorize no site oficial e Atualizar conexão. Selecione modelo disponível, prepare e revise o contexto e autorize cada análise. Veja [configuração](docs/CHATGPT-SETUP.md). Nenhuma chave da OpenAI é necessária no fluxo elegível; uso sujeito a limites do plano. Não usa cookies do ChatGPT. Login real ainda não validado.
 
 ## Visão do produto
 
